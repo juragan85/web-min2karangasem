@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIN 2 Karangasem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo-min2.png" alt="Logo MIN 2 Karangasem" class="brand-logo">
+      <div>
+        <p class="eyebrow">Website Resmi</p>
+        <h1>MIN 2 Karangasem</h1>
+        <p class="tagline">Good Attitude • Smart • Kreatif</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#profil">Profil</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#siswa">Siswa</a>
+      <a href="#guru">Guru</a>
+      <a href="#berita">Berita</a>
+      <a href="#form">Input Data</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="badge">Terintegrasi Google Sheet</span>
+      <h2>Sistem informasi madrasah modern, rapi, dan mudah dikelola</h2>
+      <p>Website ini menampilkan profil madrasah, data kesiswaan, data keguruan, berita dan pengumuman, serta form input/update data yang terhubung ke Google Sheet melalui Google Apps Script.</p>
+      <div class="hero-actions">
+        <a href="#dashboard" class="btn btn-primary">Lihat Dashboard</a>
+        <a href="#form" class="btn btn-secondary">Input Data</a>
+      </div>
+    </div>
+    <div class="hero-visual card">
+      <img src="assets/banner-min2.png" alt="Banner MIN 2 Karangasem">
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="profil" class="section card">
+      <div class="section-head">
+        <h3>Profil Madrasah</h3>
+        <span class="chip">Dinamis dari Google Sheet</span>
+      </div>
+      <div id="profilContent" class="profile-grid">
+        <div><strong>Nama Madrasah</strong><p>MIN 2 Karangasem</p></div>
+        <div><strong>Alamat</strong><p>Silakan isi pada sheet <code>profil</code></p></div>
+        <div><strong>Telepon</strong><p>-</p></div>
+        <div><strong>Email</strong><p>-</p></div>
+        <div class="full"><strong>Deskripsi</strong><p>Profil akan tampil otomatis setelah backend Google Apps Script dihubungkan.</p></div>
+      </div>
+    </section>
+
+   <div class="profil-slider">
+
+    <button class="prev">❮</button>
+
+    <div class="profil-track" id="profilTrack">
+    </div>
+
+    <button class="next">❯</button>
+
+</div>
+
+    <section id="siswa" class="section card">
+      <div class="section-head">
+        <h3>Data Kesiswaan</h3>
+        <div class="filters">
+          <input type="text" id="searchSiswa" placeholder="Cari nama / NISN / kelas" oninput="renderSiswa()">
+          <select id="filterKelas" onchange="renderSiswa()">
+            <option value="">Semua Kelas</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>NISN</th><th>Nama</th><th>JK</th><th>Kelas</th><th>Orang Tua</th><th>Status</th></tr>
+          </thead>
+          <tbody id="siswaTable"></tbody>
+        </table>
+	<div id="paginationSiswa" class="pagination"></div>
+      </div>
+    </section>
+
+    <section id="guru" class="section card">
+      <div class="section-head">
+        <h3>Data Keguruan</h3>
+        <input type="text" id="searchGuru" placeholder="Cari nama / mapel / jabatan" oninput="renderGuru()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+    <th>PegID</th>
+    <th>NUPTK</th>
+    <th>NPK</th>
+    <th>NRG</th>
+    <th>NIP</th>
+    <th>Nama</th>
+    <th>Jabatan</th>
+    <th>Mapel</th>
+    <th>Kontak</th>
+    <th>Status</th>
+</tr>
+          </thead>
+          <tbody id="guruTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="statistik" class="section">
+
+    <div class="section-head">
+        <h3>📊 Statistik Madrasah</h3>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat card">
+            <span>Total Siswa</span>
+            <strong id="jmlSiswa">0</strong>
+        </div>
+
+        <div class="stat card">
+            <span>Total Guru</span>
+            <strong id="jmlGuru">0</strong>
+        </div>
+
+        <div class="stat card">
+            <span>Total Rombel</span>
+            <strong id="jmlRombel">0</strong>
+        </div>
+
+        <div class="stat card">
+            <span>Laki-laki</span>
+            <strong id="jmlL">0</strong>
+        </div>
+
+        <div class="stat card">
+            <span>Perempuan</span>
+            <strong id="jmlP">0</strong>
+        </div>
+		
+		<div class="statistik-grid">
+
+    <div id="rombelStat"></div>
+
+    <div class="card">
+        <canvas id="chartRombel"></canvas>
+    </div>
+
+</div>
+
+    </div>
+
+<section id="berita">
+
+<h2>Berita & Pengumuman</h2>
+
+<div id="beritaList"></div>
+
+
+
+    <section id="form" class="section grid-2">
+      <div class="card form-card">
+        <h3>Input / Update Data Siswa</h3>
+        <form id="formSiswa">
+          <input name="nisn" placeholder="NISN" required>
+          <input name="nama" placeholder="Nama siswa" required>
+          <select name="jk" required>
+            <option value="">Jenis kelamin</option>
+            <option value="L">Laki-laki</option>
+            <option value="P">Perempuan</option>
+          </select>
+          <input name="kelas" placeholder="Kelas" required>
+          <input name="nama_ortu" placeholder="Nama orang tua / wali">
+          <input name="status" placeholder="Status" value="Aktif">
+          <button type="submit" class="btn btn-primary">Simpan Data Siswa</button>
+        </form>
+      </div>
+
+      <div class="card form-card">
+        <h3>Input / Update Data Guru</h3>
+        <form id="formGuru">
+          <input name="pegid" placeholder="PegID">
+		  <input name="nuptk" placeholder="NUPTK">
+		  <input name="npk" placeholder="NPK">
+		  <input name="nrg" placeholder="NRG">
+		  <input name="nip" placeholder="NIP">
+          <input name="nama" placeholder="Nama guru" required>
+          <input name="jabatan" placeholder="Jabatan">
+          <input name="mapel" placeholder="Mata pelajaran">
+          <input name="no_hp" placeholder="No. HP">
+          <input name="status" placeholder="Status" value="Aktif">
+          <button type="submit" class="btn btn-primary">Simpan Data Guru</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© MIN 2 Karangasem — Website madrasah berbasis Google Sheet.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="chart.js"></script>
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
